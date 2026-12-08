@@ -742,7 +742,7 @@ async function syncFromDrive(manual){
 renderShell();
 /* trade and sell offer form lives in trade.js and trade.css beside this page */
 window.__tm={$,esc,items,cleanVer,tileArt,priceHTML,toast,closeCard,igIcon,IG_DM,get STATE(){return STATE}};
-{const l=document.createElement("link");l.rel="stylesheet";l.href="trade.css";document.head.appendChild(l);const s=document.createElement("script");s.src="trade.js";s.defer=true;document.head.appendChild(s);}
+{const l=document.createElement("link");l.rel="stylesheet";l.href="trade.css?v=20261208";document.head.appendChild(l);const s=document.createElement("script");s.src="trade.js?v=20261208";s.defer=true;document.head.appendChild(s);}
 {const h=location.hash.slice(1);const c=h&&byHash(h);if(c)openCard(c.id,false)}
 (async()=>{
   if(!(window.claude&&window.claude.use))return;
