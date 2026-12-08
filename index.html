@@ -276,6 +276,11 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01e
 .np-when{align-self:flex-start;margin-top:4px;font:700 11px/1 var(--body);color:#0d1b36;background:var(--gold);padding:5px 8px;border-radius:999px}
 @media (max-width:640px){.np{flex-basis:148px;width:148px}.picks-side p{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.picks-ticker{overflow-x:auto;scrollbar-width:none}.picks-track{animation:none}.picks-track [data-dupe]{display:none}.spark{animation:none}.picks-toggle{display:none}}
+.js-mq{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.js-mq.dragging{cursor:grabbing}
+.js-mq ul{animation:none!important;will-change:transform}
+.js-mq img{-webkit-user-drag:none;pointer-events:none}
+.js-mq.dragging button{pointer-events:none}
 </style>
 </head>
 <body>
@@ -323,7 +328,7 @@ function soldCard(c,dupe){const u=soldImg(c);const sub=[c.kind==="slab"?(c.grade
 function soldHTML(){const list=(STATE.sold||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,16);if(!list.length)return "";
   return `<section class="sold" id="sold" aria-labelledby="sold-h"><div class="wrap sold-in">
     <div class="sold-label"><span class="sold-pill" id="sold-h"><span class="live" aria-hidden="true"></span>Just sold</span><button type="button" class="sold-toggle" data-soldtoggle aria-pressed="false">Pause</button></div>
-    <div class="ticker" tabindex="0" aria-label="Recently sold cards. Hover or focus to pause."><ul class="ticker-track" style="--dur:${Math.max(30,list.length*5)}s">${list.map(c=>soldCard(c)).join("")}${list.map(c=>soldCard(c,true)).join("")}</ul></div>
+    <div class="ticker" data-marquee="sold" tabindex="0" aria-label="Recently sold cards. Swipe to speed through, hover or focus to pause."><ul class="ticker-track" style="--dur:${Math.max(30,list.length*5)}s">${list.map(c=>soldCard(c)).join("")}${list.map(c=>soldCard(c,true)).join("")}</ul></div>
   </div></section>`}
 /* just picked up: the newest cards still for sale, from each listing's added date */
 function addedWhen(d){const p=String(d||"").slice(0,10).split("-").map(Number);if(!p[0])return "";return "Added "+new Date(p[0],p[1]-1,p[2]).toLocaleDateString("en-US",{month:"short",day:"numeric"})}
@@ -336,9 +341,9 @@ function pickupsHTML(){
   if(list.length<3)return "";
   return `<section class="picks" id="picks" aria-labelledby="picks-h"><div class="wrap">
     <div class="picks-head"><div class="picks-title"><span class="picks-pill"><span class="spark" aria-hidden="true"></span>Fresh drop</span><h2 id="picks-h">Just picked up</h2></div>
-      <div class="picks-side"><p>New to the table and ready to deal. Tap a card to ask about it.</p><button type="button" class="picks-toggle" data-pickstoggle aria-pressed="false">Pause</button></div></div>
+      <div class="picks-side"><p>New to the table and ready to deal. Swipe to spin through, tap a card to ask about it.</p><button type="button" class="picks-toggle" data-pickstoggle aria-pressed="false">Pause</button></div></div>
   </div>
-  <div class="picks-ticker" tabindex="0" aria-label="Newest cards for sale. Hover or focus to pause."><ul class="picks-track" style="--dur:${Math.max(36,list.length*6)}s">${list.map(c=>pickCard(c)).join("")}${list.map(c=>pickCard(c,true)).join("")}</ul></div>
+  <div class="picks-ticker" data-marquee="picks" tabindex="0" aria-label="Newest cards for sale. Swipe to speed through, hover or focus to pause."><ul class="picks-track" style="--dur:${Math.max(36,list.length*6)}s">${list.map(c=>pickCard(c)).join("")}${list.map(c=>pickCard(c,true)).join("")}</ul></div>
   </section>`}
 const HEAD='<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Tablemate TCG Shop</title>\n<meta name="description" content="One Piece, Pokemon and Dragon Ball singles, graded slabs, and sealed product from Tablemate TCG. DM @tablemate.tcg on Instagram to buy, sell, or trade.">\n<link rel="icon" href="assets/d33fc1ce2723b707d978aaa1853d08d6.webp">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">';
 const $=s=>document.querySelector(s);
@@ -766,6 +771,46 @@ async function syncFromDrive(manual){
   }
   syncBusy=false;renderOwner();
 }
+
+/* ---------- swipeable tickers: drag or fling to speed through, then ease back to the normal pace ---------- */
+const MQ={state:{},raf:0,last:0};
+function mqTrack(el){return el.querySelector("ul")}
+function mqInit(el){
+  if(el.__mq)return el.__mq;
+  const key=el.dataset.marquee,st=MQ.state[key]||(MQ.state[key]={x:0,v:null});
+  const m=el.__mq={el,st,drag:null,hover:false,suppress:false};
+  el.classList.add("js-mq");
+  el.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")m.hover=true});
+  el.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")m.hover=false});
+  el.addEventListener("pointerdown",e=>{if(e.button>0)return;m.drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,lx:e.clientX,lt:performance.now(),vel:0,moving:false}});
+  el.addEventListener("pointermove",e=>{const d=m.drag;if(!d||d.id!==e.pointerId)return;
+    const dx=e.clientX-d.lx,now=performance.now(),dt=Math.max(1,now-d.lt);
+    if(!d.moving){if(Math.abs(e.clientX-d.x0)<6)return;if(Math.abs(e.clientY-d.y0)>Math.abs(e.clientX-d.x0)){m.drag=null;return}d.moving=true;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add("dragging")}
+    st.x+=dx;d.vel=d.vel*.6+(dx/dt*1000)*.4;d.lx=e.clientX;d.lt=now;e.preventDefault()});
+  const end=e=>{const d=m.drag;if(!d||d.id!==e.pointerId)return;m.drag=null;el.classList.remove("dragging");
+    if(d.moving){if(performance.now()-d.lt>120)d.vel=0;st.v=Math.max(-4500,Math.min(4500,d.vel));m.suppress=true;setTimeout(()=>m.suppress=false,60)}};
+  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+  el.addEventListener("click",e=>{if(m.suppress){e.preventDefault();e.stopPropagation();m.suppress=false}},true);
+  el.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>1){st.x-=e.deltaX;st.v=-e.deltaX*12;e.preventDefault()}},{passive:false});
+  el.addEventListener("dragstart",e=>e.preventDefault());
+  return m;
+}
+function mqFrame(t){
+  const dt=Math.min(.05,(t-(MQ.last||t))/1000);MQ.last=t;
+  document.querySelectorAll("[data-marquee]").forEach(el=>{
+    const m=mqInit(el),ul=mqTrack(el);if(!ul)return;
+    const dp=ul.querySelector("[data-dupe]"),first=ul.firstElementChild;const half=dp&&first?dp.offsetLeft-first.offsetLeft:ul.scrollWidth/2;if(!half)return;
+    const dur=parseFloat(getComputedStyle(ul).getPropertyValue("--dur"))||60;
+    const held=m.hover||el.matches(":focus-within")||!!el.closest(".paused");
+    const base=held?0:-half/dur;
+    const st=m.st;if(st.v==null)st.v=base;
+    if(!m.drag||!m.drag.moving){st.v+=(base-st.v)*Math.min(1,dt*1.1);st.x+=st.v*dt}
+    while(st.x<=-half)st.x+=half;while(st.x>0)st.x-=half;
+    ul.style.transform="translate3d("+st.x.toFixed(2)+"px,0,0)";
+  });
+  MQ.raf=requestAnimationFrame(mqFrame);
+}
+if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))MQ.raf=requestAnimationFrame(mqFrame);
 
 /* ---------- boot ---------- */
 renderShell();
