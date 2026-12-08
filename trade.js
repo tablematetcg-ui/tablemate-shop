@@ -289,21 +289,22 @@ function bestCat(c){
   return best;
 }
 /* pictures found by hand for cards the catalog does not cover */
-const EXTRA_ART={luffyMag:"extra/luffy-magazine-vol20.webp",t_mag:"extra/luffy-magazine-vol20.webp",t_p001:"extra/luffy-p001-25th.webp",luffyEP9:"extra/luffy-p108-event-pack-9.webp",baseShopV1:"extra/base-shop-vol1.webp",mr0A18:"extra/tm-op18-mr0-alt.webp",gunkoA18:"extra/tm-op18-gunko-alt.webp",kakuA18:"extra/tm-op18-kaku-alt.webp",kakuA18b:"extra/tm-op18-kaku-alt.webp",mr4A18:"extra/tm-op18-mr4-alt.webp",robinA18:"extra/tm-op18-robin-alt.webp",mr2TR18:"extra/tm-op18-mr2-tr.webp",lokiA18:"extra/tm-op18-loki-alt.webp",donGold18:"extra/tm-op18-don-gold.webp"};
+const EXTRA_ART={kalifaA18:"extra/tcg-kalifaA18.webp",a_mag:"extra/luffy-magazine-vol20.webp",donDoffyJP:"extra/tm-doflamingo-don.webp",viviA18:"extra/tcg-viviA18.webp",frankyA18:"extra/tcg-frankyA18.webp",namiDonWU2:"extra/tcg-namiDonWU2.webp",usoppDonWU2:"extra/tcg-usoppDonWU2.webp",pkm30ETB:"extra/tcg-pkm30ETB.webp",pkm30KO:"extra/tcg-pkm30KO.webp",pkmPOetb:"extra/tcg-pkmPO.webp",pkmPOcostco:"extra/tcg-pkmPO.webp",pbDbsFw2:"extra/tcg-pbDbsFw2.webp",pkmChzSPC:"extra/tcg-pkmChzSPC.webp",pkmDRblist:"extra/tcg-pkmDRblist.webp",pkmDRblist2:"extra/tcg-pkmDRblist.webp",luffyMag:"extra/luffy-magazine-vol20.webp",t_mag:"extra/luffy-magazine-vol20.webp",t_p001:"extra/luffy-p001-25th.webp",luffyEP9:"extra/luffy-p108-event-pack-9.webp",baseShopV1:"extra/base-shop-vol1.webp",mr0A18:"extra/tm-op18-mr0-alt.webp",gunkoA18:"extra/tm-op18-gunko-alt.webp",kakuA18:"extra/tm-op18-kaku-alt.webp",kakuA18b:"extra/tm-op18-kaku-alt.webp",mr4A18:"extra/tm-op18-mr4-alt.webp",robinA18:"extra/tm-op18-robin-alt.webp",mr2TR18:"extra/tm-op18-mr2-tr.webp",lokiA18:"extra/tm-op18-loki-alt.webp",donGold18:"extra/tm-op18-don-gold.webp"};
 /* catalog pictures picked by hand (Nov 22) where the automatic match misses or could pick the wrong version */
-const HAND_SLOT={namiEB05S:211,gloriosaEB05:197,nojikoEB05:206,afraidNE:313,satoriWP4:6849,luffyL79A:371,rocksSECw:419,lokiT:422,shamSEC18:119,luffyW161:7171,leoPCC6:6689,bonneyORP2:7065,chopperORP2:7076,gorgonWP3:6835,forFunBS6:6827,kaidoA:348,jozuRP:6599,odenRP:6819,shanksL17:290,lawEP7:7072,sanjiP64:4264,toySoldier:3648,luffy92:957,allsundaySPbgs:4562,namiBS4:6649,s_demon2:2296,okikuFest:6235,chopper1st:7192,teachL80:736,t_kuzanM:713,t_chopReg:6205};
+const HAND_SLOT={a_peterSP:1668,a_nusjuroSP:1659,a_zoroDON:3820,a_viviDON:3814,shamSEC18b:119,luffySEC18:118,lawL10P:2969,shamSEC18c:119,zoroEB04A:807,boaIB1:7386,zoroOP15A:984,lawReg25P:6540,lawPRB02A:2053,baby5W26:6768,peronaSPeb5:216,brookA15:884,lucciEB04A:821,cavSP16:630,luffySEC18b:118,namiTRst01:4709,rayleighSP17:264,luffyP161b:7170,boaPRB01A:3519,zoroTR15:841,a_zoroPM:6737,a_sanjiSP:3086,a_luffyRD:3503,a_crossg:1973,a_jinbe1st:7336,a_zoroT16:6650,s_dodger:7445,s_dodgerPC:7445,op18box:122,heroinesGC:7486,lawEB02A:2889,namiEB05S:211,gloriosaEB05:197,nojikoEB05:206,afraidNE:313,satoriWP4:6849,luffyL79A:371,rocksSECw:419,lokiT:422,shamSEC18:119,luffyW161:7171,leoPCC6:6689,bonneyORP2:7065,chopperORP2:7076,gorgonWP3:6835,forFunBS6:6827,kaidoA:348,jozuRP:6599,odenRP:6819,shanksL17:290,lawEP7:7072,sanjiP64:4264,toySoldier:3648,luffy92:957,allsundaySPbgs:4562,namiBS4:6649,s_demon2:2296,okikuFest:6235,chopper1st:7192,teachL80:736,t_kuzanM:713,t_chopReg:6205};
 const shopSlot={},autoArt={};
 function shopArtSlot(id){
   if(id in shopSlot)return shopSlot[id];
-  const c0=T.STATE.items.find(x=>x.id===id);
+  const c0=T.STATE.items.find(x=>x.id===id)||(T.STATE.sold||[]).find(x=>x.id===id);
   if(EXTRA_ART[id]&&c0&&!T.STATE.art[id]&&!(T.STATE.photos[id]||[]).length)return shopSlot[id]=EXTRA_ART[id];
   if(HAND_SLOT[id]&&c0&&!T.STATE.art[id]&&!(T.STATE.photos[id]||[]).length)return shopSlot[id]=HAND_SLOT[id];
   if(!CAT)return 0;
-  const c=T.STATE.items.find(x=>x.id===id);let v=0;
+  const c=c0;let v=0;
   if(c&&!T.STATE.art[c.id]&&!(T.STATE.photos[c.id]||[]).length){const b=bestCat(c);if(b){v=b.slot;autoArt[c.id]=b.name+(b.grp?" ("+b.grp+")":"")}}
   return shopSlot[id]=v;
 }
 function idForPh(ph){
+  const sa=ph.closest("[data-art-id]");if(sa)return sa.dataset.artId;
   const b=ph.closest("[data-open]");if(b)return b.dataset.open;
   if(ph.closest("#sheet")){const cp=document.querySelector("#sheet [data-copy]");return cp?cp.dataset.copy:null}
   const it=ph.closest(".tr-item");if(it){const d=it.querySelector('[data-tr-del="want"]');if(d)return TR.want[Number(d.dataset.i)]}
