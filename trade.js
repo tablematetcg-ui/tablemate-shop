@@ -14,10 +14,10 @@ let TR={mode:"trade",give:[],want:[],wantNote:"",name:"",ig:"",email:"",cash:"",
 try{const d=JSON.parse(localStorage.getItem("tm-offer")||"null");if(d&&Array.isArray(d.give)&&Array.isArray(d.want))TR=Object.assign(TR,d)}catch(e){}
 if(!MODE_TXT[TR.mode])TR.mode="trade";
 function keepDraft(){try{localStorage.setItem("tm-offer",JSON.stringify(TR))}catch(e){}}
-let CAT=null,catLoading=null,trSet="",trTimer=0,CHUNK=16;
+let CAT=null,catLoading=null,trSet="",trTimer=0,CHUNK=64;
 const chunkCache={};
 function chunkOf(n){
-  if(!chunkCache[n])chunkCache[n]=fetch("img/"+n+".webp").then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(buf=>{
+  if(!chunkCache[n])chunkCache[n]=fetch("img/"+n+".webp?b=64").then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(buf=>{
     const v=new DataView(buf),k=v.getUint32(0,true);let off=4+4*k;const urls=[];
     for(let i=0;i<k;i++){const len=v.getUint32(4+4*i,true);urls.push(URL.createObjectURL(new Blob([buf.slice(off,off+len)],{type:"image/webp"})));off+=len}
     return urls}).catch(e=>{delete chunkCache[n];throw e});
@@ -28,9 +28,9 @@ function hydrate(root){if(!root)return;root.querySelectorAll("img[data-slot]:not
 function loadCat(){
   if(CAT)return Promise.resolve(CAT);
   if(catLoading)return catLoading;
-  catLoading=fetch("data/catalog.json").then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+  catLoading=fetch("data/catalog.json?b=64").then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
     const G=j.groups||[];
-    CHUNK=j.chunk||16;CAT=j.cards.map(a=>({id:a[0],name:a[1],num:a[2],rar:a[3],abbr:a[4],grp:G[a[5]]||"",slot:a[6]||0}));
+    CHUNK=j.chunk||64;CAT=j.cards.map(a=>({id:a[0],name:a[1],num:a[2],rar:a[3],abbr:a[4],grp:G[a[5]]||"",slot:a[6]||0}));
     CAT.forEach(c=>c.k=(c.name+" "+c.num+" "+c.num.replace(/-/g,"")+" "+c.abbr+" "+c.grp+" "+c.rar).toLowerCase());
     CAT.groups=G;fillSets();return CAT;
   }).catch(e=>{catLoading=null;throw e});
