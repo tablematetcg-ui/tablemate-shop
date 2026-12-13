@@ -1,0 +1,534 @@
+{
+ "date": "Dec 12",
+ "sales": [
+  [
+   "Sale 1",
+   "$675",
+   [
+    [
+     "s_dodger",
+     "Dodgers DON!!",
+     "PSA 10"
+    ]
+   ]
+  ],
+  [
+   "Sale 2",
+   "$230",
+   [
+    [
+     "nami2",
+     "Nami",
+     "OP14-031 alt"
+    ],
+    [
+     "hancock3",
+     "Boa Hancock",
+     "EB03-026 alt"
+    ],
+    [
+     "eb05box",
+     "EB05 box",
+     "sealed"
+    ]
+   ]
+  ],
+  [
+   "Sale 3",
+   "$170",
+   [
+    [
+     "juurouB",
+     "Zoro-Juurou",
+     "ST18-004 SP"
+    ]
+   ]
+  ],
+  [
+   "Sale 4",
+   "$55",
+   [
+    [
+     "linlinA",
+     "Charlotte Linlin",
+     "OP17-049 alt"
+    ],
+    [
+     "mr4A18",
+     "Mr.4",
+     "OP18-051 alt"
+    ],
+    [
+     "gloriosa",
+     "Gloriosa",
+     "OP17-046 alt"
+    ],
+    [
+     "nojikoEB05",
+     "Nojiko",
+     "EB05-057 alt"
+    ],
+    [
+     "gloriosaEB05",
+     "Gloriosa",
+     "EB05-052 alt"
+    ]
+   ]
+  ],
+  [
+   "Sale 5",
+   "$440",
+   [
+    [
+     "eb05box",
+     "EB05 box",
+     "sealed x2"
+    ],
+    [
+     "law10",
+     "Trafalgar Law",
+     "OP10-119 SP"
+    ]
+   ]
+  ],
+  [
+   "Sale 6",
+   "$30",
+   [
+    [
+     "teachS",
+     "Teach",
+     "OP16-119 SEC"
+    ]
+   ]
+  ],
+  [
+   "Sale 7",
+   "$10",
+   [
+    [
+     "luffy",
+     "Luffy",
+     "P-110 promo"
+    ],
+    [
+     "luffyP161b",
+     "Luffy",
+     "P-161 prerelease"
+    ]
+   ]
+  ],
+  [
+   "Sale 8",
+   "$200",
+   [
+    [
+     "myera",
+     "My Era...Begins!!",
+     "OP09-096 alt"
+    ]
+   ]
+  ],
+  [
+   "Sale 9",
+   "$48",
+   [
+    [
+     "_namiDon",
+     "Nami DON!!",
+     "x3"
+    ],
+    [
+     "_usoppDon",
+     "Usopp DON!!",
+     "x2"
+    ],
+    [
+     "bonney2",
+     "Bonney",
+     "ST21-004 alt"
+    ],
+    [
+     "hodyA",
+     "Hody Jones",
+     "OP06-035 alt"
+    ],
+    [
+     "sugarA",
+     "Sugar",
+     "OP04-024 alt"
+    ],
+    [
+     "namiEB05S",
+     "Nami",
+     "EB05-061 SEC"
+    ],
+    [
+     "luffyP161b",
+     "Luffy",
+     "P-161 x2"
+    ]
+   ]
+  ],
+  [
+   "Sale 10",
+   "$109",
+   [
+    [
+     "divine",
+     "Divine Departure",
+     "OP13-076 alt"
+    ],
+    [
+     "linlinSP18",
+     "Charlotte Linlin",
+     "ST34-004 SP"
+    ],
+    [
+     "cavSP16",
+     "Cavendish",
+     "OP10-045 SP"
+    ]
+   ]
+  ],
+  [
+   "Sale 11",
+   "$290",
+   [
+    [
+     "zoroSP",
+     "Roronoa Zoro",
+     "EB04-007 SP"
+    ]
+   ]
+  ],
+  [
+   "Sale 12",
+   "$15",
+   [
+    [
+     "namiW102",
+     "Nami",
+     "P-102 Winner"
+    ]
+   ]
+  ],
+  [
+   "Sale 13",
+   "$210",
+   [
+    [
+     "s_nami",
+     "Nami 25th",
+     "PSA 10"
+    ],
+    [
+     "t_p001",
+     "Luffy 25th",
+     "PSA 10"
+    ]
+   ]
+  ],
+  [
+   "Sale 14",
+   "$3",
+   [
+    [
+     "forFunBS6",
+     "For Fun",
+     "OP14-037 BS6"
+    ]
+   ]
+  ],
+  [
+   "Sale 15",
+   "$65",
+   [
+    [
+     "rayleighSP09",
+     "Rayleigh",
+     "OP09-005 SP"
+    ],
+    [
+     "luffyEP9",
+     "Luffy",
+     "P-108 Event Pack"
+    ],
+    [
+     "buggyL",
+     "Buggy",
+     "OP16-041 alt L"
+    ],
+    [
+     "sanjiP64",
+     "Sanji",
+     "OP07-064 alt x2"
+    ]
+   ]
+  ],
+  [
+   "Sale 16",
+   "$92",
+   [
+    [
+     "baseShopV1",
+     "Base Shop Vol.1",
+     "sealed x2"
+    ]
+   ]
+  ],
+  [
+   "Sale 17",
+   "$78",
+   [
+    [
+     "luffy12",
+     "Luffy",
+     "OP12-015 alt"
+    ],
+    [
+     "franky2",
+     "Franky",
+     "OP07-107 alt"
+    ],
+    [
+     "namiBS4",
+     "Nami",
+     "OP09-070 BS4"
+    ],
+    [
+     "otama",
+     "Otama",
+     "PRB02-016 alt"
+    ],
+    [
+     "okikuFest",
+     "Okiku",
+     "OP01-035 Fest"
+    ],
+    [
+     "satoriWP4",
+     "Satori",
+     "OP15-066 x2"
+    ],
+    [
+     "odenRP",
+     "Kouzuki Oden",
+     "OP14-026 RP"
+    ],
+    [
+     "kobyW12",
+     "Koby",
+     "P-092 Winner"
+    ],
+    [
+     "violaA",
+     "Viola",
+     "EB01-052 alt"
+    ]
+   ]
+  ],
+  [
+   "Sale 18",
+   "$4",
+   [
+    [
+     "koalaCh",
+     "Koala",
+     "P-069 Event Pack"
+    ]
+   ]
+  ],
+  [
+   "Sale 19",
+   "$170",
+   [
+    [
+     "zoroTR15",
+     "Roronoa Zoro",
+     "OP13-037 TR"
+    ],
+    [
+     "katakuriSPs",
+     "Katakuri SP",
+     "PSA 10"
+    ]
+   ]
+  ]
+ ],
+ "buys": [
+  [
+   "Buy 1",
+   "Paid $430",
+   [
+    [
+     "linlinSP18",
+     "Charlotte Linlin",
+     "ST34-004 SP"
+    ],
+    [
+     "lawMbgs",
+     "Law Manga",
+     "BGS 9.5"
+    ]
+   ]
+  ],
+  [
+   "Buy 2",
+   "Paid $330",
+   [
+    [
+     "viviW03s",
+     "Vivi Winner",
+     "PSA 10"
+    ],
+    [
+     "katakuriSPs",
+     "Katakuri SP",
+     "PSA 10"
+    ]
+   ]
+  ],
+  [
+   "Buy 3",
+   "Paid $36",
+   [
+    [
+     "rayleighSP09",
+     "Rayleigh",
+     "OP09-005 SP"
+    ],
+    [
+     "katakuriA11",
+     "Katakuri",
+     "OP11-067 alt"
+    ]
+   ]
+  ]
+ ],
+ "trades": [
+  [
+   "Trade 1 out",
+   "You paid $2",
+   [
+    [
+     "sommersA18",
+     "Saint Sommers",
+     "OP18-088 alt"
+    ]
+   ]
+  ],
+  [
+   "Trade 1 in",
+   "",
+   [
+    [
+     "yamatoA16",
+     "Yamato",
+     "OP16-098 alt"
+    ]
+   ]
+  ],
+  [
+   "Trade 2 out",
+   "You paid $100\nplus 4 Galdino",
+   [
+    [
+     "luffySEC18",
+     "Luffy",
+     "OP18-118 SEC"
+    ],
+    [
+     "linlin112A",
+     "Charlotte Linlin",
+     "OP17-112 alt"
+    ],
+    [
+     "shamSEC18b",
+     "Shamrock",
+     "OP18-119 SEC x2"
+    ],
+    [
+     null,
+     "Galdino",
+     "playables x4"
+    ]
+   ]
+  ],
+  [
+   "Trade 2 in",
+   "",
+   [
+    [
+     "kobyW12",
+     "Koby",
+     "P-092 Winner"
+    ],
+    [
+     "zoroRP26",
+     "Roronoa Zoro",
+     "OP07-113 RP"
+    ],
+    [
+     "boaA07",
+     "Boa Hancock",
+     "OP07-051 Binder alt"
+    ],
+    [
+     "viviW03",
+     "Vivi Winner",
+     "ST01-009 raw"
+    ]
+   ]
+  ],
+  [
+   "Trade 3 out",
+   "You paid $20",
+   [
+    [
+     "chopperORP2",
+     "Chopper",
+     "P-089 Regional"
+    ]
+   ]
+  ],
+  [
+   "Trade 3 in",
+   "",
+   [
+    [
+     "pudding23",
+     "Pudding",
+     "ST07-008 Regional"
+    ],
+    [
+     "koalaCh",
+     "Koala",
+     "P-069 Event Pack"
+    ]
+   ]
+  ],
+  [
+   "Trade 4 out",
+   "You paid $1",
+   [
+    [
+     "vivi",
+     "Vivi",
+     "OP04-118 alt"
+    ]
+   ]
+  ],
+  [
+   "Trade 4 in",
+   "",
+   [
+    [
+     "yamatoEB02A",
+     "Yamato",
+     "EB02-006 alt"
+    ]
+   ]
+  ]
+ ]
+}
