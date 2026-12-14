@@ -11,6 +11,7 @@ SPEC.json:
  "show": {"name": "AKI Collectibles Show", "venue": "Haven City Market", "city": "West Covina",
           "day_line": "Saturday, Dec 5", "weekend_line": "AKI Collectibles Show weekend, Dec 5 and 6"},
  "sold":    [{"id": "kalifaA18", "name": "Kalifa", "sub": "SR Alt Art, OP18"}, ...],   up to 8, best first
+ "sold_more": [...],  optional, up to 8 more sold cards; adds a second sold slide ("More off the table") right after slide 2
  "pickups": [{"id": "namiTRst01", "name": "Nami", "sub": "Treasure Rare, ST01"}, ...], up to 9, best first
  "hero":    ["kalifaA18", "op18box", "lawEB02A"],   3 sold ids for the slide 1 fan (middle one gets the SOLD tag)
  "next": {"label": "Catch us next weekend", "name": "SoCal Card Con", "venue": "STC Rowland Legacy",
@@ -143,10 +144,10 @@ def slide1(spec, hero, logo_small):
  <div style="margin-top:auto;border-top:2px solid #24407A;padding-top:28px;display:flex;justify-content:space-between;font-size:27px"><span style="color:#B6C2D8">{E(sh.get('day_line',''))}</span><span style="color:#F6B519;font-weight:600">Swipe for sales and new pickups &rarr;</span></div>
 </div>"""
 
-def slide2(spec, sold, logo_small):
+def slide2(spec, sold, logo_small, title="Off the table"):
     n = len(sold); cols = 4 if n > 3 else max(n, 1); h = 250 if n > 4 else 300
     return f"""<div class="slide light"><img class="mark" src="{logo_small}" style="border-radius:10px">
- <div class="h1" style="font-size:96px">Off the table</div><div class="sub">{E(spec['show'].get('weekend_line',''))}</div>
+ <div class="h1" style="font-size:{96 if len(title) < 14 else 80}px">{E(title)}</div><div class="sub">{E(spec['show'].get('weekend_line',''))}</div>
  {tiles(sold, cols, '#DDE3EE', 'SOLD', '#D8322A', h)}
  <div class="bar"><span>Hunting for one of these? DM us and we will keep an eye out.</span><span class="handle">@tablemate.tcg</span></div></div>"""
 
@@ -192,13 +193,14 @@ def main():
             res.append(dict(c, uri=data_uri(b)))
         return res
     sold, picks = resolve(spec.get("sold", [])[:8]), resolve(spec.get("pickups", [])[:9])
+    more = resolve(spec.get("sold_more", [])[:8])
     by_id = {c["id"]: c for c in sold}
     hero = [by_id[i] for i in spec.get("hero", []) if i in by_id][:3] or sold[:3]
     small = data_uri(open(os.path.join(repo, LOGO_SMALL), "rb").read())
     big = data_uri(open(os.path.join(repo, LOGO_BIG), "rb").read(), 640)
     if missing:
         print(json.dumps({"ok": False, "missing_pictures": missing}, indent=1)); sys.exit(2)
-    slides = [slide1(spec, hero, small), slide2(spec, sold, small), slide3(spec, picks, small), slide4(spec, big)]
+    slides = [slide1(spec, hero, small), slide2(spec, sold, small)] + ([slide2(spec, more, small, "More off the table")] if more else []) + [slide3(spec, picks, small), slide4(spec, big)]
     from playwright.sync_api import sync_playwright
     files = []
     with sync_playwright() as p:
