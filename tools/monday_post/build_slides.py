@@ -10,7 +10,7 @@ SPEC.json:
 {
  "show": {"name": "AKI Collectibles Show", "venue": "Haven City Market", "city": "West Covina",
           "day_line": "Saturday, Dec 5", "weekend_line": "AKI Collectibles Show weekend, Dec 5 and 6"},
- "sold":    [{"id": "kalifaA18", "name": "Kalifa", "sub": "SR Alt Art, OP18"}, ...],   up to 8, best first
+ "sold":    [{"id": "kalifaA18", "name": "Kalifa", "sub": "SR Alt Art, OP18"}, ...],   up to 9, best first (9 switches to a 3 by 3 grid)
  "sold_more": [...],  optional, up to 9 more sold cards (9 switches to a 3 by 3 grid); adds a second sold slide ("More off the table") right after slide 2
  "pickups": [{"id": "namiTRst01", "name": "Nami", "sub": "Treasure Rare, ST01"}, ...], up to 9, best first
  "hero":    ["kalifaA18", "op18box", "lawEB02A"],   3 sold ids for the slide 1 fan (middle one gets the SOLD tag)
@@ -192,7 +192,7 @@ def main():
             sources[c["id"]] = src
             res.append(dict(c, uri=data_uri(b)))
         return res
-    sold, picks = resolve(spec.get("sold", [])[:8]), resolve(spec.get("pickups", [])[:9])
+    sold, picks = resolve(spec.get("sold", [])[:9]), resolve(spec.get("pickups", [])[:9])
     more = resolve(spec.get("sold_more", [])[:9])
     by_id = {c["id"]: c for c in sold}
     hero = [by_id[i] for i in spec.get("hero", []) if i in by_id][:3] or sold[:3]
