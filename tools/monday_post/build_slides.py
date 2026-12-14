@@ -165,7 +165,7 @@ def slide4(spec, logo_big):
         return f"""<div class="slide navy" style="text-align:center">{head}
  <div style="color:#F6B519;font-weight:600;font-size:30px;margin-top:30px">Next show coming soon</div>
  <div class="h1" style="font-size:84px;margin-top:10px">Shop online anytime</div>
- <div style="font-size:31px;line-height:1.45;margin-top:40px;color:#E6ECF5">One Piece, Pokemon and Dragon Ball singles, PSA slabs and sealed. Buying and trading too.</div>
+ <div style="font-size:31px;line-height:1.45;margin-top:40px;color:#E6ECF5">One Piece and Pokemon singles, PSA slabs and sealed. Buying and trading too.</div>
  <div style="font-size:25px;color:#B6C2D8;margin-top:16px">Prices move fast, so DM us for today&rsquo;s price.</div>{pills}</div>"""
     return f"""<div class="slide navy" style="text-align:center">{head}
  <div style="color:#F6B519;font-weight:600;font-size:30px;margin-top:30px">{E(nx.get('label','Catch us next weekend'))}</div>
@@ -174,7 +174,7 @@ def slide4(spec, logo_big):
   <div style="background:#F6B519;color:#0D1B36;border-radius:14px;width:180px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none">
    <div style="font-size:26px;font-weight:600">{E(nx.get('mon',''))}</div><div style="font-size:54px;font-weight:800;line-height:1.05">{E(nx.get('days',''))}</div><div style="font-size:21px;font-weight:600">{E(nx.get('wd',''))}</div></div>
   <div><div style="font-size:36px;font-weight:700">{E(nx.get('venue',''))}</div><div style="font-size:26px;color:#B6C2D8;margin-top:8px">{E(nx.get('address',''))}</div><div style="font-size:23px;color:#8E9BB5;margin-top:8px">{E(nx.get('hours',''))}</div></div></div>
- <div style="font-size:31px;line-height:1.45;margin-top:44px;color:#E6ECF5">One Piece, Pokemon and Dragon Ball singles, PSA slabs and sealed. Buying and trading too.</div>
+ <div style="font-size:31px;line-height:1.45;margin-top:44px;color:#E6ECF5">One Piece and Pokemon singles, PSA slabs and sealed. Buying and trading too.</div>
  <div style="font-size:25px;color:#B6C2D8;margin-top:16px">Prices move fast, so DM us for today&rsquo;s price.</div>{pills}</div>"""
 
 def main():
