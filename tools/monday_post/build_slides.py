@@ -11,7 +11,7 @@ SPEC.json:
  "show": {"name": "AKI Collectibles Show", "venue": "Haven City Market", "city": "West Covina",
           "day_line": "Saturday, Dec 5", "weekend_line": "AKI Collectibles Show weekend, Dec 5 and 6"},
  "sold":    [{"id": "kalifaA18", "name": "Kalifa", "sub": "SR Alt Art, OP18"}, ...],   up to 8, best first
- "sold_more": [...],  optional, up to 8 more sold cards; adds a second sold slide ("More off the table") right after slide 2
+ "sold_more": [...],  optional, up to 9 more sold cards (9 switches to a 3 by 3 grid); adds a second sold slide ("More off the table") right after slide 2
  "pickups": [{"id": "namiTRst01", "name": "Nami", "sub": "Treasure Rare, ST01"}, ...], up to 9, best first
  "hero":    ["kalifaA18", "op18box", "lawEB02A"],   3 sold ids for the slide 1 fan (middle one gets the SOLD tag)
  "next": {"label": "Catch us next weekend", "name": "SoCal Card Con", "venue": "STC Rowland Legacy",
@@ -145,7 +145,7 @@ def slide1(spec, hero, logo_small):
 </div>"""
 
 def slide2(spec, sold, logo_small, title="Off the table"):
-    n = len(sold); cols = 4 if n > 3 else max(n, 1); h = 250 if n > 4 else 300
+    n = len(sold); cols = 3 if n > 8 else 4 if n > 3 else max(n, 1); h = 200 if n > 8 else 250 if n > 4 else 300
     return f"""<div class="slide light"><img class="mark" src="{logo_small}" style="border-radius:10px">
  <div class="h1" style="font-size:{96 if len(title) < 14 else 80}px">{E(title)}</div><div class="sub">{E(spec['show'].get('weekend_line',''))}</div>
  {tiles(sold, cols, '#DDE3EE', 'SOLD', '#D8322A', h)}
@@ -193,7 +193,7 @@ def main():
             res.append(dict(c, uri=data_uri(b)))
         return res
     sold, picks = resolve(spec.get("sold", [])[:8]), resolve(spec.get("pickups", [])[:9])
-    more = resolve(spec.get("sold_more", [])[:8])
+    more = resolve(spec.get("sold_more", [])[:9])
     by_id = {c["id"]: c for c in sold}
     hero = [by_id[i] for i in spec.get("hero", []) if i in by_id][:3] or sold[:3]
     small = data_uri(open(os.path.join(repo, LOGO_SMALL), "rb").read())
