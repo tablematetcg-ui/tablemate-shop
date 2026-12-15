@@ -51,7 +51,7 @@ For each picture issue, by listing id (the same id is used on both shops):
 Every card popup has one link. Singles and sealed go to TCGplayer, graded slabs go to eBay sold listings (free to view, no Card Ladder subscription needed). The data lives in `trade.js`, on both shops:
 
 - `TCG_ID` (listing id: TCGplayer product id) for singles and sealed. The id is in the tracker (`tcg.id`), the catalog's first column, or the product page address. The printing must match the listing, not only the card number. Never enter a guess: a listing with no entry shows a TCGplayer search for its card number.
-- `TCG_EN` (Japanese copies whose link goes to the English version) and `TCG_LABEL` (custom button text).
+- `TCG_LABEL` (custom button text). `TCG_EN` is empty on purpose: Alec does not want a Japanese card linked to the English version (Dec 15, 2026), so raw Japanese cards go in `EBAY_Q` instead.
 - `EBAY_Q` (listing id: search words, such as "Mihawk OP14-119 Manga") for slabs. The popup adds the grade. Use character, card number and the word that sets the version apart. A slab with no entry gets a search built from its name, number and version.
 
 Add the entry whenever a listing is added, in the same edit as its picture, and bump the `trade.js?v=` tag. `audit.py` checks every link on every run (next section).
