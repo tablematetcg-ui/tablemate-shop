@@ -117,8 +117,15 @@ def audit_site(name, d, assets, files):
         if missing:
             issues.append(dict(site=name, type='bundle_problem', detail=f'{len(missing)} picture bundle files missing or wrong: {missing[:5]}', fix='flag'))
         info['bundles_expected'] = need
-    tcg, eb = js_map(tj, 'TCG_ID', 'int'), js_map(tj, 'EBAY_Q', 'str')
-    info['no_ref_link'] = [c['id'] for c in visible if c['id'] not in (eb if c.get('kind') == 'slab' else {**tcg, **eb})]
+    info['links'] = {}
+    if 'TCG_ID' in tj:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import link_check
+        for c, status, detail, p in link_check.check_all(d, visible):
+            info['links'][status] = info['links'].get(status, 0) + 1
+            if status != 'ok':
+                issues.append(dict(site=name, where='popup link', id=c['id'], card=f"{c.get('name','')} {c.get('num','')}".strip(), ver=c.get('ver', ''),
+                                   kind=c.get('kind', ''), type=status, detail=detail, fix='link'))
     m = re.search(r'trade\.js\?v=([\w-]+)', html)
     info.update(updated=st.get('updated'), items=len(visible),
                 sold=len(st.get('sold', [])), sources=counts, trade_js_tag=m.group(1) if m else None,
@@ -146,6 +153,11 @@ def main():
         st, iss, info = audit_site(name, d, assets if name == 'claude' else None, files if name == 'claude' else None)
         states[name] = st; report['sites'][name] = info; report['issues'] += iss
     if 'github' in states and 'claude' in states:
+        src = {n: open(os.path.join(d, 'trade.js'), encoding='utf-8').read() for n, d in a.site}
+        for nm in ('TCG_ID', 'TCG_EN', 'TCG_LABEL', 'EBAY_Q'):
+            x, y = [re.search(r'const ' + nm + r'=\{.*?\};', src[n], re.S) for n in ('github', 'claude')]
+            if (x and x.group(0)) != (y and y.group(0)):
+                report['issues'].append(dict(site='both', type='links_differ', detail=f'{nm} in trade.js is not the same on both shops', fix='link'))
         g, c = states['github'], states['claude']
         gi = {x['id']: x.get('qty') for x in g.get('items', []) if x['id'] in set(g.get('_visible', []))}
         ci = {x['id']: x.get('qty') for x in c.get('items', []) if x['id'] in set(c.get('_visible', []))}

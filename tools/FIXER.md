@@ -54,7 +54,18 @@ Every card popup has one link. Singles and sealed go to TCGplayer, graded slabs 
 - `TCG_EN` (Japanese copies whose link goes to the English version) and `TCG_LABEL` (custom button text).
 - `EBAY_Q` (listing id: search words, such as "Mihawk OP14-119 Manga") for slabs. The popup adds the grade. Use character, card number and the word that sets the version apart. A slab with no entry gets a search built from its name, number and version.
 
-Add the entry whenever a listing is added, in the same edit as its picture, and bump the `trade.js?v=` tag. `audit.py` lists listings with no entry under `no_ref_link` (information only, no Todoist task).
+Add the entry whenever a listing is added, in the same edit as its picture, and bump the `trade.js?v=` tag. `audit.py` checks every link on every run (next section).
+
+## Checking the links
+
+`audit.py` runs `link_check.py` on both shops. It compares the card number, name, version and set of each listing with the product its button opens, and the search words of each slab. Issues come out with `fix: "link"`:
+
+- `wrong_link`: the link and the listing disagree. `links_differ`: the two shops do not hold the same links. `no_link`: the button opens a search. All three are bigger issues: add a Todoist task with the listing, what the link opens now, and the product you recommend (id, name and address). Do not change the link on your own, because the listing itself may be what is wrong. Alec decides.
+- `unknown_link`: nobody has read that product page yet (it is newer than the catalog). With Claude in Chrome, open `https://www.tcgplayer.com/product/<id>?Language=English`, read the product name, set and card number from the page, and add them to `data/link-titles.json` with today's date in `read`. Copy what the page says, never what the listing says. Run the audit again: it now passes or becomes a `wrong_link`. If Chrome is not connected, flag it.
+
+If you change the rules in `link_check.py`, run `python3 tools/link_check_test.py .` after: it links every listing to each wrong printing of the same card number and must catch all of them (193 of 193 on Dec 15, 2026).
+
+Alec checks by eye on the private "Tablemate link check" page (https://claude.ai/artifact/HDbJuHENefJDpV6tESv2o3, slug `83544989-6cd7-4c56-942d-a73a5a2f0eca`), which shows both pictures side by side. Whenever listings or links changed since the date on that page, rebuild it with `python3 tools/link_page.py . <out folder>` and publish its three files there with `publish_files` (patch mode). His Right and Wrong marks stay on his device; when he pastes a list of wrong ones, fix those links on both shops.
 
 ## File management
 

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablemate link check</title>
+<meta name="claude:search" content="A checking page for the Tablemate TCG shop links. Each listing shows the shop picture beside the TCGplayer picture and product name its button opens, with a link to open it. The person marks each one right or wrong and copies the list of wrong ones.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1b36);--ink:light-dark(#0d1b36,#f3f6fc);--mute:light-dark(#4d5b76,#b6c2d8);--line:light-dark(#d5dcea,#2b4272);--blue:light-dark(#1a5fc4,#7fb0ff);--red:light-dark(#b8261f,#ff8d84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:auto;padding-inline:16px}
+header{background:#1f6fe0;color:#fff;padding-block:24px}
+h1{font-size:34px;line-height:1.05;margin:0 0 8px;text-wrap:balance}header p{margin:0;max-width:62ch}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;padding-block:8px}
+nav .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:600 16px "Instrument Sans",system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
+:focus-visible{outline:3px solid #f6b519;outline-offset:2px}
+#n{margin-left:auto;font-size:14px;color:var(--mute)}
+ul{list-style:none;margin:0;padding:16px 0 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px 28px}
+li{border-top:2px solid var(--line);padding-top:14px}
+li.no{border-color:var(--red)}li.yes{border-color:#1f6fe0}
+.p{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.p div{font-size:14px;color:var(--mute)}
+.im{display:block;aspect-ratio:180/252;background-size:1000% auto;border-radius:8px;margin-bottom:6px;background-color:#fff}
+.im.x{display:grid;place-items:center;text-align:center;padding:12px;background:none;border:1px dashed var(--line)}
+h2{font-size:18px;line-height:1.25;margin:10px 0 2px}li p{margin:2px 0;font-size:15px}li .m{color:var(--mute)}li .f{color:var(--red);font-weight:600}
+a{color:var(--blue);display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.b{display:flex;gap:8px}.b button{flex:1}
+.b [aria-pressed=true][data-a=yes]{background:#1f6fe0;border-color:#1f6fe0;color:#fff}
+.b [aria-pressed=true][data-a=no]{background:#b8261f;border-color:#b8261f;color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><h1>Do the shop links match?</h1>
+<p>{{OK}} of {{ALL}} links passed the automatic check on {{DAY}}, and {{BAD}}. Compare the two pictures, then mark any that look wrong.</p></div></header>
+<nav><div class="w"><select id="f" aria-label="Show"><option value="all">All links</option><option value="raw">Singles</option><option value="sealed">Sealed</option><option value="slab">Slabs (eBay)</option><option value="todo">Not marked yet</option><option value="no">Marked wrong</option></select><button id="c" type="button">Copy wrong ones</button><span id="n" aria-live="polite"></span></div></nav>
+<main class="w"><ul id="u"></ul></main>
+<script>{
+const R={{ROWS}},RA={{RA}},RB={{RB}},$=s=>document.querySelector(s);
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let M={};try{M=JSON.parse(localStorage.getItem("tm-links")||"{}")}catch(x){}
+const key=r=>r.id+"|"+r.l;
+const im=(f,i,rows)=>`<span class="im" role="img" aria-label="${f==="shop"?"Shop picture":"TCGplayer picture"}" style="background-image:url(${f}.webp);background-position:${i%10/9*100}% ${rows>1?Math.floor(i/10)/(rows-1)*100:0}%"></span>`;
+const row=(r,i)=>{const m=M[key(r)]||"",eb=r.k==="slab";return `<li class="${m}" data-i="${i}"><div class="p"><div>${r.a==null?'<span class="im x">No picture</span>':im("shop",r.a,RA)}Your shop</div><div>${r.b!=null?im("tcg",r.b,RB):`<span class="im x">${eb?"eBay sold search:<br>"+e(r.q):"Open the page to see its picture"}</span>`}${eb?"eBay":"TCGplayer"}</div></div>
+<h2>${e(r.n)} ${e(r.u)}</h2><p>${e(r.v)}${r.g?" · "+e(r.g):""}</p>${r.t?`<p class="m">Opens: ${e(r.t)}, ${e(r.e)}</p>`:""}${r.d?`<p class="${r.s==="ok"?"m":"f"}">${e(r.d)}</p>`:""}
+<a href="${e(r.l)}" target="_blank" rel="noopener">Open the link</a>
+<div class="b"><button type="button" data-a="yes" aria-pressed="${m==="yes"}">Right</button><button type="button" data-a="no" aria-pressed="${m==="no"}">Wrong</button></div></li>`};
+const draw=()=>{const f=$("#f").value;const L=R.map((r,i)=>[r,i]).filter(([r])=>f==="all"||f===r.k||(f==="todo"&&!M[key(r)])||(f==="no"&&M[key(r)]==="no"));$("#u").innerHTML=L.map(x=>row(...x)).join("")||"<li>Nothing here.</li>";tally()};
+const tally=()=>{$("#n").textContent=R.filter(r=>M[key(r)]).length+" of "+R.length+" marked, "+R.filter(r=>M[key(r)]==="no").length+" wrong"};
+$("#f").onchange=draw;
+$("#u").onclick=v=>{const b=v.target.closest("[data-a]");if(!b)return;const li=b.closest("li"),r=R[li.dataset.i],k=key(r);M[k]===b.dataset.a?delete M[k]:M[k]=b.dataset.a;try{localStorage.setItem("tm-links",JSON.stringify(M))}catch(x){}li.className=M[k]||"";li.querySelectorAll("[data-a]").forEach(q=>q.setAttribute("aria-pressed",q.dataset.a===M[k]));tally()};
+$("#c").onclick=async()=>{const w=R.filter(r=>M[key(r)]==="no");if(!w.length){$("#n").textContent="Nothing is marked wrong";return}
+const t="These shop links are wrong, please fix them:\n"+w.map(r=>`${r.n} ${r.u}, ${r.v} (${r.id}): ${r.l}`).join("\n");try{await navigator.clipboard.writeText(t);$("#n").textContent="Copied. Paste it to Claude."}catch(x){$("#n").textContent="Copy was blocked. Filter to Marked wrong and tell Claude the names."}};
+draw();
+}</script></body></html>
