@@ -46,6 +46,10 @@ For each picture issue, by listing id (the same id is used on both shops):
    Keep the two `trade.js` files identical except for those `/_blob` paths. Run `node -e "new Function(require('fs').readFileSync('trade.js','utf8'))"` to confirm it still parses.
 5. **Make visitors load it.** Whenever `trade.js` changes, bump its version tag in `index.html` on both shops (`trade.js?v=<yyyymmdd><letter>`). On the Claude shop, change only that text with `edit_version` on `index.html`; never republish its whole `index.html` (its inventory updates itself). Publish the Claude shop's `trade.js` with `publish_files` (patch mode, `base_version` from `get_artifact`). Commit and push the website with a message naming the cards.
 
+## TCGplayer links
+
+Every card popup has a TCGplayer button. The product ids live in `trade.js`: `TCG_ID` (listing id: TCGplayer product id) and `TCG_EN` (Japanese copies whose link goes to the English version) and `TCG_LABEL` (custom button text). Whenever a listing is added, add its exact product id to `TCG_ID` on both shops in the same edit as its picture, and bump the `trade.js?v=` tag. The id is in the tracker (`tcg.id`), the catalog's first column, or the product page address; the printing must match the listing, not only the card number. A listing with no entry shows a TCGplayer search for its card number, so never enter a guess. `audit.py` lists listings with no exact link under `no_tcg_link` (information only, no Todoist task).
+
 ## File management
 
 - Prefer catalog slots: they add no files.

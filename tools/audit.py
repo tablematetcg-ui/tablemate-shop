@@ -117,6 +117,8 @@ def audit_site(name, d, assets, files):
         if missing:
             issues.append(dict(site=name, type='bundle_problem', detail=f'{len(missing)} picture bundle files missing or wrong: {missing[:5]}', fix='flag'))
         info['bundles_expected'] = need
+    tcg = js_map(tj, 'TCG_ID', 'int')
+    info['no_tcg_link'] = [c['id'] for c in visible if c['id'] not in tcg]
     m = re.search(r'trade\.js\?v=([\w-]+)', html)
     info.update(updated=st.get('updated'), items=len(visible),
                 sold=len(st.get('sold', [])), sources=counts, trade_js_tag=m.group(1) if m else None,

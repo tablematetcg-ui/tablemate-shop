@@ -541,6 +541,17 @@ function renderGrid(){
 
 function dmText(c){return `Hi! I am interested in ${c.name} ${c.num} (${cleanVer(c.ver)}${c.kind==="slab"?", "+(c.grade||"graded"):""}). Is it still available?`}
 
+/* TCGplayer link in the card popup. The product ids (TCG_ID, TCG_EN) live in trade.js */
+function tcgLink(c){
+  const t=window.__tmTcg||{id:{},en:{},label:{}},id=t.id[c.id],jp=t.en[c.id]||/japanese/i.test((c.ver||"")+" "+(c.set||""))&&!/english print/i.test(c.ver||"");
+  if(id)return {url:"https://www.tcgplayer.com/product/"+id+"?Language=English",label:t.label[c.id]?t.label[c.id]:jp?"English version on TCGplayer":c.kind==="slab"?"Ungraded card on TCGplayer":"See this "+(c.kind==="sealed"?"product":"card")+" on TCGplayer"};
+  if(jp)return null;
+  const m=String(c.num||"").toUpperCase().match(/\b(?:[A-Z]{1,4}\d{0,2}-\d{3})\b/);
+  const g=gameOf(c)==="pokemon"?"pokemon":"one-piece-card-game";
+  return {url:"https://www.tcgplayer.com/search/"+g+"/product?productLineName="+g+"&view=grid&q="+encodeURIComponent(m?m[0]:String(c.name).replace(/^pok[eé]mon /i,"")),label:"Find this "+(c.kind==="sealed"?"product":"card")+" on TCGplayer"};
+}
+function tcgHTML(c){const l=tcgLink(c);return l?`<a class="btn ghost wide" data-tcg href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span aria-hidden="true">↗</span></a>`:""}
+
 function openCard(id,push){
   const c=items().find(x=>x.id===id);if(!c)return;
   openId=id;
@@ -563,6 +574,7 @@ function openCard(id,push){
           <a class="btn primary wide" href="${IG_DM}" target="_blank" rel="noopener">${igIcon()}<span>DM @${IG} about this card</span></a>
           <button type="button" class="btn ghost wide" data-copy="${esc(c.id)}">Copy a message to paste in your DM</button>
           <button type="button" class="btn ghost wide" data-tr-wantcard="${esc(c.id)}">Make an offer to buy or trade</button>
+          <div data-tcg-slot="${esc(c.id)}" style="display:contents">${tcgHTML(c)}</div>
         </div>
         <p class="m-alt">Not on Instagram? Email <a href="${mailto("Price check: "+c.name+" "+c.num,dmText(c))}">${EMAIL}</a></p>
         <p class="fine">Tap DM to open Instagram, then paste the copied message so we know exactly which card you mean.</p>
@@ -817,8 +829,8 @@ if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))
 /* ---------- boot ---------- */
 renderShell();
 /* trade and sell offer form lives in trade.js and trade.css beside this page */
-window.__tm={$,esc,items,cleanVer,tileArt,priceHTML,toast,closeCard,igIcon,IG_DM,get STATE(){return STATE}};
-{const l=document.createElement("link");l.rel="stylesheet";l.href="trade.css?v=20261208b";document.head.appendChild(l);const s=document.createElement("script");s.src="trade.js?v=20261214b";s.defer=true;document.head.appendChild(s);}
+window.__tm={$,esc,items,tcgHTML,cleanVer,tileArt,priceHTML,toast,closeCard,igIcon,IG_DM,get STATE(){return STATE}};
+{const l=document.createElement("link");l.rel="stylesheet";l.href="trade.css?v=20261208b";document.head.appendChild(l);const s=document.createElement("script");s.src="trade.js?v=20261215a";s.defer=true;document.head.appendChild(s);}
 {const h=location.hash.slice(1);const c=h&&byHash(h);if(c)openCard(c.id,false)}
 (async()=>{
   if(!(window.claude&&window.claude.use))return;
