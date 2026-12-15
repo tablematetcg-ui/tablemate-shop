@@ -382,7 +382,7 @@ function byHash(h){return items().find(c=>hashOf(c.id)===h)}
 function img(c){const p=STATE.photos[c.id];if(p&&p.length)return p[0];return STATE.art[c.id]||null}
 function gallery(c){return [...(STATE.photos[c.id]||[]),...(STATE.art[c.id]?[STATE.art[c.id]]:[])]}
 function cleanVer(v){return String(v||"").replace(/\s*\(TCGplayer lists it as Parallel\)/i,"").replace(/,?\s*card only$/i,"")}
-function condition(c){return c.kind==="slab"?(c.grade||"Graded"):c.kind==="sealed"?"Factory sealed":"Raw, ungraded"}
+function condition(c){return c.kind==="slab"?(c.grade||"Graded"):c.kind==="sealed"?"Factory sealed":/lightly played/i.test(c.ver||"")?"Lightly Played":"Near Mint"}
 /* prices are hidden on the shop at the owner's request: every listing shows DM for price */
 function priceHTML(c,big){return `<span class="price ask${big?" big":""}">DM for price</span>`}
 
