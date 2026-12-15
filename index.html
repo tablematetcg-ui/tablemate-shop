@@ -148,7 +148,7 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01e
 .thumb.on{border-color:var(--blue)}
 .thumb img{width:100%;height:100%;object-fit:cover;border-radius:6px}
 .artnote{font-size:12px;color:var(--muted);margin:10px 0 0}
-.m-info h2{font-size:32px;line-height:1.1}
+.m-info h2{font-size:32px;line-height:1.1;overflow-wrap:anywhere}
 .m-ver{color:var(--muted);margin:6px 0 16px}
 .m-price{padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .specs{margin:14px 0 18px;display:grid;gap:0}
@@ -219,8 +219,10 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01e
   .hero-in{grid-template-columns:1fr;gap:24px}
   .hero-side{order:-1}
   .hero-logo{width:min(70%,240px)}
-  .m-grid{grid-template-columns:1fr}
-  .m-main{aspect-ratio:auto;max-height:52vh}
+  .m-grid{grid-template-columns:minmax(0,1fr)}
+  .m-main{aspect-ratio:auto}
+  .m-main img,.m-main .art{height:auto;max-height:46vh}
+  .m-main .ph{height:46vh}
 }
 @media (max-width:480px){
   .wrap{padding:0 16px}
@@ -231,6 +233,7 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01e
   .btn.ig span{display:none}
   .stats dd{font-size:28px}
   .sheet{padding:18px}
+  .m-info h2{font-size:26px}
   .specs div{grid-template-columns:110px 1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -549,7 +552,6 @@ function openCard(id,push){
       <div class="m-art">
         <div class="m-main">${g.length?`<img id="m-img" src="${esc(g[0])}" alt="${esc(c.name+" "+c.num)}">`:tileArt(c,"art big")}</div>
         ${g.length>1?`<div class="thumbs">${g.map((u,i)=>`<button type="button" class="thumb${i?"":" on"}" data-thumb="${esc(u)}" aria-label="Photo ${i+1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>`:""}
-        ${g.length&&!(STATE.photos[c.id]||[]).length&&STATE.art[c.id]?`<p class="artnote">Stock image. DM for photos of this exact copy.</p>`:""}
       </div>
       <div class="m-info">
         <p class="kicker">${esc(KIND_LABEL[c.kind]||"")}${c.kind==="slab"?" · "+esc(c.grade||""):""}</p>
