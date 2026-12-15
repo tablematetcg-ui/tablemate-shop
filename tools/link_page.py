@@ -24,7 +24,9 @@ def shop_pic(c):
 def fit(im):
     im = im.convert('RGB'); im.thumbnail((W, H)); t = Image.new('RGB', (W, H), 'white'); t.paste(im, ((W - im.width) // 2, (H - im.height) // 2)); return t
 rows, a, b = [], [], []
+lead = {g[0]['id'] for g in audit.merge_copies([r[0] for r in res])}   # identical copies are one listing on the shop
 for c, s, det, p in res:
+    if c['id'] not in lead: continue
     sl = c.get('kind') == 'slab' or c['id'] in L['ebay']
     r = dict(id=c['id'], n=c['name'], u=c['num'], v=re.sub(r'\s*\(TCGplayer lists it as Parallel\)', '', c.get('ver', '')), k='slab' if sl else c['kind'], g=c.get('grade', ''), s=s, d=det)
     im = shop_pic(c)

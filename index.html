@@ -376,9 +376,20 @@ const PERSONAL={borsalino:1,mihawkM:1,boaW115:1,"perona-op14-033":1,t_zoro1st:1,
 const MAXQTY={luffyW110:1,teachS:1};
 /* kept off the shop at the owner's request (Dec 7): OP18 Release Event cards */
 const HIDDEN={killingRE18:1,cerbRE18:1,abyssRE18:1,zambaiRE18:1,horseRE18:1};
-function items(){return STATE.items.filter(c=>!HIDDEN[c.id]&&gameOf(c)!=="dragonball").map(c=>MAXQTY[c.id]&&(c.qty||0)>MAXQTY[c.id]?Object.assign({},c,{qty:MAXQTY[c.id]}):c).map(c=>PERSONAL[c.id]?Object.assign({},c,{qty:(c.qty||0)-PERSONAL[c.id]}):c).filter(c=>(c.qty||0)>0&&c.status!=="hold"&&c.status!=="grading"&&c.status!=="incoming"&&c.status!=="sold")}
+/* every row that can show on the shop; copies bought at different times have their own row, so costs stay apart in the tracker */
+function rows(){return STATE.items.filter(c=>!HIDDEN[c.id]&&gameOf(c)!=="dragonball").map(c=>MAXQTY[c.id]&&(c.qty||0)>MAXQTY[c.id]?Object.assign({},c,{qty:MAXQTY[c.id]}):c).map(c=>PERSONAL[c.id]?Object.assign({},c,{qty:(c.qty||0)-PERSONAL[c.id]}):c).filter(c=>(c.qty||0)>0&&c.status!=="hold"&&c.status!=="grading"&&c.status!=="incoming"&&c.status!=="sold")}
+/* what the shop shows: identical copies (same card, version, set and condition) are one listing with the quantities added up */
+function items(){
+  const by=new Map(),n=s=>String(s||"").toLowerCase().replace(/^20\d\d one piece\s*(op|eb|st|prb)?-?\d*\s*/,"").replace(/[^a-z0-9]+/g," ").trim();
+  for(const c of rows()){
+    const k=[c.kind,n(c.name),n(c.num),n(cleanVer(c.ver)),n(c.set),n(condition(c))].join("|"),m=by.get(k);
+    if(!m){by.set(k,Object.assign({},c,{ids:[c.id]}));continue}
+    m.ids.push(c.id);m.qty=(m.qty||0)+(c.qty||0);if(!has(m.ask))m.ask=c.ask;if(String(c.added||"")>String(m.added||""))m.added=c.added;
+  }
+  return [...by.values()];
+}
 function hashOf(id){return "c-"+String(id).replace(/[^A-Za-z0-9-]/g,"-")}
-function byHash(h){return items().find(c=>hashOf(c.id)===h)}
+function byHash(h){return items().find(c=>c.ids.some(i=>hashOf(i)===h))}
 function img(c){const p=STATE.photos[c.id];if(p&&p.length)return p[0];return STATE.art[c.id]||null}
 function gallery(c){return [...(STATE.photos[c.id]||[]),...(STATE.art[c.id]?[STATE.art[c.id]]:[])]}
 function cleanVer(v){return String(v||"").replace(/\s*\(TCGplayer lists it as Parallel\)/i,"").replace(/,?\s*card only$/i,"")}
@@ -559,7 +570,7 @@ function refLink(c){
 function refHTML(c){const l=refLink(c);return l?`<a class="btn ghost wide" data-ref href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span aria-hidden="true">↗</span></a>`:""}
 
 function openCard(id,push){
-  const c=items().find(x=>x.id===id);if(!c)return;
+  const c=items().find(x=>x.ids.includes(id));if(!c)return;
   openId=id;
   const g=gallery(c);
   const rows=[["Card number",c.num],["Version",cleanVer(c.ver)],c.set?["Set",c.set]:null,["Condition",condition(c)],["Available",String(c.qty||1)]].filter(Boolean);

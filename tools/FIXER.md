@@ -67,6 +67,10 @@ If you change the rules in `link_check.py`, run `python3 tools/link_check_test.p
 
 Alec checks by eye on the private "Tablemate link check" page (https://claude.ai/artifact/HDbJuHENefJDpV6tESv2o3, slug `83544989-6cd7-4c56-942d-a73a5a2f0eca`), which shows both pictures side by side. Whenever listings or links changed since the date on that page, rebuild it with `python3 tools/link_page.py . <out folder>` and publish its three files there with `publish_files` (patch mode). His Right and Wrong marks stay on his device; when he pastes a list of wrong ones, fix those links on both shops.
 
+## More than one copy of a card
+
+A copy bought at a different cost keeps its own row in the tracker, the feed and both shops. The shop joins identical rows (same card, version, set and condition) into one listing and adds up the quantity (`items()` in `index.html`), so two rows for one card are correct: never delete one as a duplicate. In the audit, `items` counts rows and `listings_shown` counts what a visitor sees. Compare the live page's listing count with `listings_shown`. If a card shows twice on the shop, its rows are worded differently (version, set or grade): flag it with the wording to use.
+
 ## File management
 
 - Prefer catalog slots: they add no files.

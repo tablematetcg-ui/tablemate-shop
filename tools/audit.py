@@ -29,6 +29,15 @@ NUM = re.compile(r'\b([A-Z]{1,4}\d{0,2}-\d{3}|P-\d{3})\b')
 def card_num(s):
     m = NUM.search(str(s or '').upper()); return m.group(1) if m else None
 
+def merge_copies(visible):
+    """The shop shows identical copies as one listing (items() in index.html). Returns lists of rows, one list per listing."""
+    n = lambda t: re.sub(r'[^a-z0-9]+', ' ', re.sub(r'^20\d\d one piece\s*(op|eb|st|prb)?-?\d*\s*', '', str(t or '').lower())).strip()
+    by = {}
+    for c in visible:
+        ver = re.sub(r',?\s*card only$', '', re.sub(r'\s*\(TCGplayer lists it as Parallel\)', '', str(c.get('ver') or ''), flags=re.I), flags=re.I)
+        by.setdefault((c.get('kind'), n(c.get('name')), n(c.get('num')), n(ver), n(c.get('set')), n(c.get('grade'))), []).append(c)
+    return list(by.values())
+
 def audit_site(name, d, assets, files):
     issues, info = [], {}
     def P(*a): return os.path.join(d, *a)
@@ -95,6 +104,7 @@ def audit_site(name, d, assets, files):
         return q > 0 and c.get('status') not in ('hold', 'grading', 'incoming', 'sold')
     visible = [c for c in st.get('items', []) if shown(c)]
     info['hidden_or_not_for_sale'] = len(st.get('items', [])) - len(visible)
+    info['listings_shown'] = len(merge_copies(visible))
     counts = {}
     for c in visible:
         k = check(c, 'listing'); counts[k] = counts.get(k, 0) + 1
