@@ -33,7 +33,7 @@ Everything else (`shops_out_of_sync`, `shop_behind_tracker`, `bundle_problem`, `
 For each picture issue, by listing id (the same id is used on both shops):
 
 1. **Know the exact card.** Read the listing's name, number, version and set from the shop's state. Search the catalog: `python3 -I tools/find_card.py data/catalog.json <number> <words>`. The right match has the same number AND the same version (Alternate Art, SP, Parallel, Treasure Rare, Manga, Winner, promo event, printing set). Sealed products have no number; match by product name. If two versions fit and the listing does not say which, that is a bigger issue: flag it.
-2. **Get the picture, cheapest first:**
+2. **Get the picture.** Since Dec 17, 2026 (Alec: the small pictures look bad) every listing needs a full size picture, about 500 px wide or more. Catalog slots are only 170 px wide and look blurry, so use one only as a stopgap until the TCGplayer picture is saved. Go to TCGplayer first. Save cards with rounded transparent corners, and sealed boxes as a cutout with a transparent background (no white square), as `extra/hd-<listing id>.webp`. The order below is for finding a picture at all:
    - **Catalog slot (no new files).** If the catalog match has a slot, pull it with `python3 -I tools/slot_image.py img <slot> /tmp/<id>.webp 64` and pin it with a `HAND_SLOT` entry.
    - **Existing picture.** If another listing already has a picture for the same card (same `EXTRA_ART` file, same art file), reuse that path. Do not add a second copy.
    - **TCGplayer.** Find the product id (the catalog's first column, or a TCGplayer search with WebSearch, or in Claude in Chrome). Add `"<listing id>": "https://tcgplayer-cdn.tcgplayer.com/product/<product id>_in_1000x1000.jpg"` to `data/remote-art.json` in the repo and push. The repo's "Save product pictures" workflow saves it to `assets/ext/<listing id>.img` within a minute or two; pull, then convert it.
@@ -73,7 +73,7 @@ A copy bought at a different cost keeps its own row in the tracker, the feed and
 
 ## File management
 
-- Prefer catalog slots: they add no files.
+- Do not leave a listing on a catalog slot (170 px, blurry). See step 2.
 - Never add files to the Claude shop page; it is near its file cap by design. Use `upload_asset`.
 - One picture per card. Reuse before adding; never keep two copies of the same picture under different names.
 - Keep picture files small (500 px wide, webp). Delete the downloaded `.img` original only if the repo workflow did not create it for another listing; when in doubt, leave it.
