@@ -27,7 +27,7 @@ VERSION = {
     'champion set': r'champion card set|textured chase',
     'championship pack': r'\bcs \d\d-\d\d event pack',
     'wanted poster': r'\bwanted\b',
-    'alternate art': r'alternate art|parallel|\balt art\b',
+    'alternate art': r'alternate art|parallel|full art|\balt art\b',
     'gold': r'\bgold\b',
     'winner': r'\bwinner\b(?! pack)',
     'finalist': r'\bfinalist\b',
