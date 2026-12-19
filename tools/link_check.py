@@ -27,7 +27,7 @@ VERSION = {
     'champion set': r'champion card set|textured chase',
     'championship pack': r'\bcs \d\d-\d\d event pack',
     'wanted poster': r'\bwanted\b',
-    'alternate art': r'alternate art|parallel|full art|\balt art\b',
+    'alternate art': r'alternate art|parallel|\balt art\b',
     'gold': r'\bgold\b',
     'winner': r'\bwinner\b(?! pack)',
     'finalist': r'\bfinalist\b',
@@ -103,6 +103,8 @@ def check_one(c, L):
     if mine and len(mine & theirs) < (len(mine) + 1) // 2: bad.append('name does not match')
     if c.get('kind') != 'sealed':
         a, b = flags(text), flags(full)
+        # TCGplayer calls the starter deck 37 and 38 alternate arts "Full Art"; elsewhere a Full Art can be its own printing
+        if re.search(r'starter deck 3[78]\b', full.lower()) and 'full art' in full.lower(): b = b | {'alternate art'}
         if 'super leader' in a | b and 'alternate art' in a | b: a, b = a - {'alternate art'}, b - {'alternate art'}
         if a & {'manga', 'SP'} and b & {'manga', 'SP', 'alternate art'}: a, b = a - {'alternate art'}, b - {'alternate art'}
         if i in L['en']: a, b = a - {'alternate art'}, b - {'alternate art'}
