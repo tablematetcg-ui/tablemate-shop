@@ -1,5 +1,5 @@
 # Dec 19, 2026 SoCal Card Con (one day show). Run: python3 apply.py tracker_state.json 2026-12-19 "SoCal Card Con"
-# Two of the thirteen deals (5 and 6) were already in the tracker; they are kept and only given the show name and their place in the order.
+# Two of the fourteen deals (5 and 6) were already in the tracker; they are kept and only given the show name and their place in the order.
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 from deals_lib import *
@@ -79,6 +79,8 @@ for c, _ in lot: addqty(c, 1)
 deal('lot29','', ', '.join([label(C[c]) for c,_ in lot]+[l+(f' x{q}' if q>1 else '') for l,q,_ in play]), -29, 'Nine card lot bought for $29, split by the values Alec gave; five playables logged only',
      [dict(type='buy',cardId=c,cardLabel=label(C[c]),qty=1,price=p,note='Part of $29 lot, split by value') for c,p in lot]+
      [dict(type='buy',cardLabel=l,qty=q,price=p,note='Part of $29 lot, split by value. Playable, log only') for l,q,p in play])
+
+s1(14,'illusbox9','illusBox9',32,'Sealed Illustration Box Vol. 9 sold for $32')  # Alec added this one on Dec 20
 
 for cid, p in (('luffyW110',105),('yasoppSP09',33),('nojikoEB05b',12),('gloriosaEB05b',16),('luffyA18',18),('robinA17',12),('chopperFA37',10)): tag(cid, p)
 
