@@ -9,7 +9,8 @@ Write everything Alec reads warm and plain, with no hyphens in prose and no cont
 - **Trigger:** Alec sends the day's list (or photos through the day) and says to recap it for the end of the day, on any show day. The show night trade log task also starts this flow by itself at 8:42 PM on any Saturday or Sunday that falls inside a show in `SHOWS`.
 - **Gate:** first send Alec the full numbered list (every deal, every card matched to its exact version, cash per deal, day totals) plus the picture panels. Change NOTHING until he confirms the list is correct in his own words. Apply his corrections and show the list again if anything changed.
 - **After he confirms:** apply to every place in the table below in one go, Collectr, Card Ladder and the PSA collection included (every show day, not only the last), then build the picture recap doc.
-- **Last day of a show:** also add the whole show to `claude/deal-log.md` (with the Running cash line) and the Weekend Recaps page and `claude/weekend-recaps.md`, so the Monday recap post can build from it.
+- **Last day of a show:** also add the whole show to the Weekend Recaps page (https://claude.ai/artifact/C3r75MRXCq1UWL7eiHjdG9, `data/recaps.json`), so the Monday recap post can build from it.
+- **Deal log (since Dec 20, 2026):** Google Sheet "Tablemate Deal Log", id `12cnIw0-0sNkK1Qla2cE521pY4OrMeLdkc2qkjgoVFAE`, replaces `claude/deal-log.md`. Every update adds one row per deal to the Deals tab and one row per day to the Days tab (copy the formulas down; set Cloud sync and Computer sync). The tab "How it works" explains the columns.
 
 ## Places that must stay in sync (all of them, every update)
 

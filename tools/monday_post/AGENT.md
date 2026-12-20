@@ -8,7 +8,7 @@ Write every word for Alec's audience warm and plain, with no hyphens in prose an
 | What | Where |
 |---|---|
 | Website (sold dates, pickups, pictures, show list) | GitHub repo `tablematetcg-ui/tablemate-shop` (attach with `add_repo`, access `push`; clone `--depth 1`). `index.html` holds `<script type="application/json" id="state">` with `items` (each has `added`, `qty`, `status`) and `sold` (each has `date`), and the `SHOWS` list (name, venue, address, hours, start, end, ig) |
-| Transaction logs | Project docs `claude/deal-log.md` (every deal) and `claude/weekend-recaps.md` (approved weekend recaps) |
+| Transaction logs | Google Sheet "Tablemate Deal Log", id `12cnIw0-0sNkK1Qla2cE521pY4OrMeLdkc2qkjgoVFAE` (tab Deals has every deal, tab Days has the show and cash per day), and the Weekend Recaps page (https://claude.ai/artifact/C3r75MRXCq1UWL7eiHjdG9, `data/recaps.json`) for approved weekend recaps |
 | Design | `tools/monday_post/build_slides.py` in the repo (example spec for the Dec 7 post next to it) |
 | Template and caption | Project doc `claude/monday-show-recap-template.md`; brand kit `claude/tablemate-brand-kit.md` |
 | Metricool | Brand "Tablemate TCG", blogId `8641174`, timezone America/Los_Angeles, Instagram `tablemate.tcg` |
