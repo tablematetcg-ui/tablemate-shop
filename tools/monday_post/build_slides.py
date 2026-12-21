@@ -17,6 +17,7 @@ SPEC.json:
  "next": {"label": "Catch us next weekend", "name": "SoCal Card Con", "venue": "STC Rowland Legacy",
           "address": "18993 Colima Rd, Rowland Heights", "mon": "DEC", "days": "12 13", "wd": "Sat and Sun",
           "hours": "Hours to be announced"}   or null for the no next show version
+ "no_next_label": "See you in 2027"   optional, replaces "Next show coming soon" when next is null
 }
 An entry may give "pic": "<path to an image file>" to override the shop picture.
 Prints a JSON summary; any card without a picture is listed under "missing_pictures" and the slide is not built.
@@ -164,7 +165,7 @@ def slide4(spec, logo_big):
     head = f'<img src="{logo_big}" style="height:300px;align-self:center">'
     if not nx:
         return f"""<div class="slide navy" style="text-align:center">{head}
- <div style="color:#F6B519;font-weight:600;font-size:30px;margin-top:30px">Next show coming soon</div>
+ <div style="color:#F6B519;font-weight:600;font-size:30px;margin-top:30px">{E(spec.get('no_next_label') or 'Next show coming soon')}</div>
  <div class="h1" style="font-size:84px;margin-top:10px">Shop online anytime</div>
  <div style="font-size:31px;line-height:1.45;margin-top:40px;color:#E6ECF5">One Piece and Pokemon singles, PSA slabs and sealed. Buying and trading too.</div>
  <div style="font-size:25px;color:#B6C2D8;margin-top:16px">Prices move fast, so DM us for today&rsquo;s price.</div>{pills}</div>"""
