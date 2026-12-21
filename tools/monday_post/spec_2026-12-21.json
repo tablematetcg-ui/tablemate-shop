@@ -1,0 +1,103 @@
+{
+ "show": {
+  "name": "SoCal Card Con",
+  "venue": "",
+  "day_line": "Saturday, Dec 19",
+  "weekend_line": "SoCal Card Con weekend, Dec 19"
+ },
+ "sold": [
+  {
+   "id": "op18box",
+   "name": "The Dominance of God",
+   "sub": "OP18 Booster Box, sealed"
+  },
+  {
+   "id": "brook",
+   "name": "Brook",
+   "sub": "Alt Art Leader, OP15"
+  },
+  {
+   "id": "illusBox9",
+   "name": "Illustration Box Vol. 9",
+   "sub": "Sealed"
+  },
+  {
+   "id": "sweet3A",
+   "name": "Sweet 3 Generals",
+   "sub": "Alt Art, OP17"
+  },
+  {
+   "id": "luffyA18",
+   "name": "Monkey.D.Luffy",
+   "sub": "Secret Rare Alt Art, OP18"
+  },
+  {
+   "id": "gloriosaEB05b",
+   "name": "Gloriosa",
+   "sub": "SR Alt Art, EB05"
+  },
+  {
+   "id": "crocA38",
+   "name": "Mr.0(Crocodile)",
+   "sub": "Full Art, ST38"
+  },
+  {
+   "id": "nojikoEB05b",
+   "name": "Nojiko",
+   "sub": "Alt Art, EB05"
+  }
+ ],
+ "pickups": [
+  {
+   "id": "utaM03",
+   "name": "Uta",
+   "sub": "Manga Rare, EB03"
+  },
+  {
+   "id": "enelM15",
+   "name": "Enel",
+   "sub": "Manga Rare, OP15, PSA 10"
+  },
+  {
+   "id": "shiraM05",
+   "name": "Shirahoshi",
+   "sub": "Manga Rare, EB05"
+  },
+  {
+   "id": "stussySP11",
+   "name": "Stussy",
+   "sub": "SP, OP11"
+  },
+  {
+   "id": "kidSP14",
+   "name": "Eustass\"Captain\"Kid",
+   "sub": "SP, OP14"
+  },
+  {
+   "id": "zehaA16b",
+   "name": "Zehahahahaha!",
+   "sub": "Alt Art, OP16"
+  },
+  {
+   "id": "sanjiTR12",
+   "name": "Vinsmoke Sanji",
+   "sub": "Treasure Rare, OP12"
+  },
+  {
+   "id": "peterA13b",
+   "name": "St. Shepherd Ju Peter",
+   "sub": "Alt Art, OP13"
+  },
+  {
+   "id": "baby5A05",
+   "name": "Baby 5",
+   "sub": "Alt Art, EB05"
+  }
+ ],
+ "hero": [
+  "brook",
+  "op18box",
+  "illusBox9"
+ ],
+ "next": null
+}

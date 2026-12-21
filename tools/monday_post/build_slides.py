@@ -134,7 +134,7 @@ def slide1(spec, hero, logo_small):
         j = i if len(hero) == 3 else 1 if len(hero) == 1 else [0, 2][i]
         tag = '<div style="position:absolute;left:50%;bottom:60px;transform:translateX(-50%) rotate(-8deg);background:#D8322A;color:#fff;font-weight:800;font-size:64px;padding:10px 38px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.35);letter-spacing:2px">SOLD</div>' if j == 1 else ""
         fan += (f'<div style="position:absolute;left:50%;top:0;transform:translateX(calc(-50% + {xs[j]}px)) rotate({rots[j]}deg);z-index:{zs[j]}">'
-                f'<img src="{c["uri"]}" style="height:{380 if j==1 else 340}px;border-radius:12px;border:4px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.45);display:block">{tag}</div>')
+                f'<img src="{c["uri"]}" style="height:{380 if j==1 else 340}px;border-radius:12px;border:4px solid #fff;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.45);display:block">{tag}</div>')
     return f"""<div class="slide navy">
  <div style="display:flex;justify-content:space-between;align-items:center"><div class="lock"><img src="{logo_small}">Tablemate <span class="pill">TCG</span></div><div class="handle">@tablemate.tcg</div></div>
  <div style="display:flex;align-items:center;gap:18px;margin-top:46px"><span style="background:#F6B519;color:#0D1B36;font-weight:700;font-size:28px;padding:8px 18px;border-radius:10px">{E(sh['name'])}</span><span style="font-size:26px;color:#B6C2D8">{E(sh['venue'])}{', ' + E(sh['city']) if sh.get('city') else ''}</span></div>
