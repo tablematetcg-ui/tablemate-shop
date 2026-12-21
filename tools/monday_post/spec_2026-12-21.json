@@ -12,6 +12,11 @@
    "sub": "OP18 Booster Box, sealed"
   },
   {
+   "id": "luffyW110",
+   "name": "Monkey.D.Luffy",
+   "sub": "OP17 Release Event Winner"
+  },
+  {
    "id": "brook",
    "name": "Brook",
    "sub": "Alt Art Leader, OP15"
@@ -20,6 +25,12 @@
    "id": "illusBox9",
    "name": "Illustration Box Vol. 9",
    "sub": "Sealed"
+  },
+  {
+   "id": "yasoppSP09",
+   "name": "Yasopp",
+   "sub": "SP, OP12",
+   "pic": "../../assets/ext/yasoppSP09.img"
   },
   {
    "id": "sweet3A",
@@ -40,11 +51,6 @@
    "id": "crocA38",
    "name": "Mr.0(Crocodile)",
    "sub": "Full Art, ST38"
-  },
-  {
-   "id": "nojikoEB05b",
-   "name": "Nojiko",
-   "sub": "Alt Art, EB05"
   }
  ],
  "pickups": [
@@ -95,9 +101,9 @@
   }
  ],
  "hero": [
-  "luffyA18",
+  "luffyW110",
   "brook",
-  "sweet3A"
+  "yasoppSP09"
  ],
  "next": null
 }
