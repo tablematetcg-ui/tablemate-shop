@@ -6,7 +6,7 @@ const {$,esc,items,cleanVer,tileArt,priceHTML,toast,closeCard,igIcon,IG_DM}=T;
 const has=v=>v!=null&&v!=="";
 const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});
 /* ---------- trade and sell offers ---------- */
-const SHOP_EMAIL="shop@tablematecards.com";
+const SHOP_EMAIL="tablematetcg@gmail.com";
 const CONDS=["Near mint","Lightly played","Moderately played","Heavily played","Damaged","PSA 10","PSA 9","PSA 8 or lower","BGS graded","CGC graded","Sealed"];
 const MODE_TXT={buy:"buy some cards from you",sell:"sell you some cards",trade:"make a trade"};
 const MODES=[["buy","Buy from us"],["sell","Sell to us"],["trade","Trade with us"]];
