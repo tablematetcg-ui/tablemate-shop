@@ -376,7 +376,9 @@ const PERSONAL={borsalino:1,mihawkM:1,boaW115:1,"perona-op14-033":1,t_zoro1st:1,
 /* most copies that can be for sale (Nov 16): one LEGO Luffy winner is at grading, four Teach SEC are in a deck */
 const MAXQTY={luffyW110:1,teachS:1};
 /* kept off the shop at the owner's request (Dec 7): OP18 Release Event cards */
-const HIDDEN={killingRE18:1,cerbRE18:1,abyssRE18:1,zambaiRE18:1,horseRE18:1};
+const HIDDEN={killingRE18:1,cerbRE18:1,abyssRE18:1,zambaiRE18:1,horseRE18:1,
+  /* under $5 on TCGplayer, lowest listing and last sale both (Dec 24, Alec's request) */
+  shanks16a:1,shanks16b:1,benn16:1,benn16ib:1,puddingIB9:1,pudding34:1,fishA38:1,elThorTF:1,amaTF:1,sanjiTR10:1,wedA38:1,yasoppA17:1};
 /* every row that can show on the shop; copies bought at different times have their own row, so costs stay apart in the tracker */
 function rows(){return STATE.items.filter(c=>!HIDDEN[c.id]&&gameOf(c)!=="dragonball").map(c=>MAXQTY[c.id]&&(c.qty||0)>MAXQTY[c.id]?Object.assign({},c,{qty:MAXQTY[c.id]}):c).map(c=>PERSONAL[c.id]?Object.assign({},c,{qty:(c.qty||0)-PERSONAL[c.id]}):c).filter(c=>(c.qty||0)>0&&c.status!=="hold"&&c.status!=="grading"&&c.status!=="incoming"&&c.status!=="sold")}
 /* what the shop shows: identical copies (same card, version, set and condition) are one listing with the quantities added up */
